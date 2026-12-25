@@ -25,11 +25,12 @@
     .zone-col-manual { flex: 1; min-width: 220px; }
     .zone-col-setup label, .zone-col-manual label { display: block; font-size: 0.9em; font-weight: bold; margin-bottom: 6px; color: #444; }
     input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 100%; box-sizing: border-box; margin-top: 4px; margin-bottom: 12px; font-size: 0.95em; background-color: #ffffff; color: #111; }
+    input[readonly] { background-color: #e9ecef; color: #555; cursor: not-allowed; }
     select { cursor: pointer; }
     .inline-inputs { display: flex; gap: 8px; align-items: center; }
     .inline-inputs input, .inline-inputs select { margin: 0; height: 38px; }
     .zone-col-setup .inline-inputs select { flex: 2; }
-    .zone-col-setup .inline-inputs input[type="number"] { flex: 1; max-width: 85px; }
+    .zone-col-setup .inline-inputs input[type="number"] { flex: 1; max-width: 85px; text-align: center; }
     .zone-col-manual .inline-inputs select { flex: 1; }
     .btn-manual { background: #f59e0b; color: white; border: none; border-radius: 4px; padding: 0 16px; height: 38px; font-size: 0.95em; font-weight: bold; cursor: pointer; white-space: nowrap; }
     .btn-manual:hover { background: #d97706; }
@@ -94,16 +95,16 @@
       <div class="card" style="flex: 2; min-width: 280px; margin-bottom: 0;">
         <h2>Aktualne odczyty stref</h2>
         <div class="zone">
-          <div><span class="zone-name">Strefa 1</span> <br><span class="zone-profile">(<span id="p1_name">Trawa</span>)</span></div> 
-          <div style="text-align: right;"><strong id="h1" style="font-size: 1.2em; color: #d32f2f;">-- %</strong> <br><span style="font-size: 0.9em; color: #555;">Cel: <span id="t1">60</span>%</span></div>
+          <div><span class="zone-name">Strefa 1</span> <br><span class="zone-profile">(<span id="p1_name">Trawa</span>)</span></div>
+          <div style="text-align: right;"><strong id="h1" style="font-size: 1.2em; color: #d32f2f;">-- %</strong> <br><span style="font-size: 0.9em; color: #555;">Cel: <span id="t1">50</span>%</span></div>
         </div>
         <div class="zone">
-          <div><span class="zone-name">Strefa 2</span> <br><span class="zone-profile">(<span id="p2_name">Kwiaty</span>)</span></div> 
-          <div style="text-align: right;"><strong id="h2" style="font-size: 1.2em; color: #388e3c;">-- %</strong> <br><span style="font-size: 0.9em; color: #555;">Cel: <span id="t2">70</span>%</span></div>
+          <div><span class="zone-name">Strefa 2</span> <br><span class="zone-profile">(<span id="p2_name">Róże</span>)</span></div>
+          <div style="text-align: right;"><strong id="h2" style="font-size: 1.2em; color: #388e3c;">-- %</strong> <br><span style="font-size: 0.9em; color: #555;">Cel: <span id="t2">55</span>%</span></div>
         </div>
         <div class="zone" style="border: none;">
-          <div><span class="zone-name">Strefa 3</span> <br><span class="zone-profile">(<span id="p3_name">Warzywa</span>)</span></div> 
-          <div style="text-align: right;"><strong id="h3" style="font-size: 1.2em; color: #1976d2;">-- %</strong> <br><span style="font-size: 0.9em; color: #555;">Cel: <span id="t3">80</span>%</span></div>
+          <div><span class="zone-name">Strefa 3</span> <br><span class="zone-profile">(<span id="p3_name">Oleander</span>)</span></div>
+          <div style="text-align: right;"><strong id="h3" style="font-size: 1.2em; color: #1976d2;">-- %</strong> <br><span style="font-size: 0.9em; color: #555;">Cel: <span id="t3">30</span>%</span></div>
         </div>
       </div>
 
@@ -116,7 +117,6 @@
       </div>
     </div>
 
-    
     <!-- WYKRESY -->
     <div class="card">
       <h2>Historia Wilgotności (ostatnie 24 odczyty)</h2>
@@ -128,6 +128,13 @@
       <hr>
       <h3 style="font-size: 0.9em; text-align: center; color: #1976d2;">Strefa 3</h3>
       <div class="chart-container"><canvas id="chart3"></canvas></div>
+    </div>
+
+    <!-- PODSUMOWANIE USTAWIEŃ -->
+    <div class="card">
+      <h2>Podsumowanie ustawień</h2>
+      <p style="margin: 6px 0;">Okno podlewania: <strong id="summary-window">20:00 - 20:30</strong></p>
+      <p style="margin: 6px 0;">Czas podlewania jednej strefy: <strong id="summary-wtime">--</strong></p>
     </div>
 
     <!-- USTAWIENIA I STEROWANIE -->
@@ -148,28 +155,36 @@
             <div class="inline-inputs">
               <select id="edit-p1" data-zone="1">
                 <option value="Własny" data-target="50">Własny</option>
-                <option value="Trawa" data-target="60" selected>Trawa</option>
-                <option value="Kwiaty" data-target="70">Kwiaty</option>
-                <option value="Warzywa" data-target="80">Warzywa</option>
-                <option value="Kaktusy" data-target="40">Kaktusy</option>
-                <option value="Krzewy" data-target="65">Krzewy</option>
-                <option value="Drzewa owocowe" data-target="75">Drzewa owocowe</option>
-                <option value="Iglaki" data-target="55">Iglaki</option>
-                <option value="Sukulenty" data-target="35">Sukulenty</option>
-                <option value="Zioła" data-target="60">Zioła</option>
+                <option value="Trawa" data-target="50" selected>Trawa</option>
+                <option value="Tulipany" data-target="35">Tulipany</option>
+                <option value="Forsycja" data-target="45">Forsycja</option>
+                <option value="Oleander" data-target="30">Oleander</option>
+                <option value="Rododendron" data-target="65">Rododendron</option>
+                <option value="Róże" data-target="55">Róże</option>
+                <option value="Hortenscja" data-target="70">Hortenscja</option>
+                <option value="Ogórki" data-target="80">Ogórki</option>
+                <option value="Pomidory" data-target="75">Pomidory</option>
               </select>
-              <input type="number" id="edit-t1" value="60" min="0" max="100">
+              <input type="number" id="edit-t1" value="50" min="0" max="100" readonly>
             </div>
           </div>
           <div class="zone-col-manual">
-            <label style="color: #b78103;">Ręczne podlewanie:</label>
+            <label style="color: #b78103;">Czas podlewania (wspólny):</label>
             <div class="inline-inputs">
-              <select id="dur1">
-                <option value="30">30s</option>
-                <option value="60">1min</option>
-                <option value="300" selected>5min</option>
-                <option value="600">10min</option>
-                <option value="900">15min</option>
+              <select id="dur1" class="dur-select">
+                <option value="15">15 s (test)</option>
+                <option value="30">30 s (test)</option>
+                <option value="60">1 min</option>
+                <option value="120">2 min</option>
+                <option value="180">3 min</option>
+                <option value="300" selected>5 min (domyślnie)</option>
+                <option value="420">7 min</option>
+                <option value="600">10 min</option>
+                <option value="720">12 min</option>
+                <option value="900">15 min</option>
+                <option value="1200">20 min</option>
+                <option value="1500">25 min</option>
+                <option value="1800">30 min</option>
               </select>
               <button type="button" class="btn-manual" data-zone="1">▶ Włącz</button>
             </div>
@@ -186,28 +201,36 @@
             <div class="inline-inputs">
               <select id="edit-p2" data-zone="2">
                 <option value="Własny" data-target="50">Własny</option>
-                <option value="Trawa" data-target="60" selected>Trawa</option>
-                <option value="Kwiaty" data-target="70">Kwiaty</option>
-                <option value="Warzywa" data-target="80">Warzywa</option>
-                <option value="Kaktusy" data-target="40">Kaktusy</option>
-                <option value="Krzewy" data-target="65">Krzewy</option>
-                <option value="Drzewa owocowe" data-target="75">Drzewa owocowe</option>
-                <option value="Iglaki" data-target="55">Iglaki</option>
-                <option value="Sukulenty" data-target="35">Sukulenty</option>
-                <option value="Zioła" data-target="60">Zioła</option>
+                <option value="Trawa" data-target="50">Trawa</option>
+                <option value="Tulipany" data-target="35">Tulipany</option>
+                <option value="Forsycja" data-target="45">Forsycja</option>
+                <option value="Oleander" data-target="30">Oleander</option>
+                <option value="Rododendron" data-target="65">Rododendron</option>
+                <option value="Róże" data-target="55" selected>Róże</option>
+                <option value="Hortenscja" data-target="70">Hortenscja</option>
+                <option value="Ogórki" data-target="80">Ogórki</option>
+                <option value="Pomidory" data-target="75">Pomidory</option>
               </select>
-              <input type="number" id="edit-t2" value="70" min="0" max="100">
+              <input type="number" id="edit-t2" value="55" min="0" max="100" readonly>
             </div>
           </div>
           <div class="zone-col-manual">
-            <label style="color: #b78103;">Ręczne podlewanie:</label>
+            <label style="color: #b78103;">Czas podlewania (wspólny):</label>
             <div class="inline-inputs">
-              <select id="dur2">
-                <option value="30">30s</option>
-                <option value="60">1min</option>
-                <option value="300" selected>5min</option>
-                <option value="600">10min</option>
-                <option value="900">15min</option>
+              <select id="dur2" class="dur-select">
+                <option value="15">15 s (test)</option>
+                <option value="30">30 s (test)</option>
+                <option value="60">1 min</option>
+                <option value="120">2 min</option>
+                <option value="180">3 min</option>
+                <option value="300" selected>5 min (domyślnie)</option>
+                <option value="420">7 min</option>
+                <option value="600">10 min</option>
+                <option value="720">12 min</option>
+                <option value="900">15 min</option>
+                <option value="1200">20 min</option>
+                <option value="1500">25 min</option>
+                <option value="1800">30 min</option>
               </select>
               <button type="button" class="btn-manual" data-zone="2">▶ Włącz</button>
             </div>
@@ -224,28 +247,36 @@
             <div class="inline-inputs">
               <select id="edit-p3" data-zone="3">
                 <option value="Własny" data-target="50">Własny</option>
-                <option value="Trawa" data-target="60" selected>Trawa</option>
-                <option value="Kwiaty" data-target="70">Kwiaty</option>
-                <option value="Warzywa" data-target="80">Warzywa</option>
-                <option value="Kaktusy" data-target="40">Kaktusy</option>
-                <option value="Krzewy" data-target="65">Krzewy</option>
-                <option value="Drzewa owocowe" data-target="75">Drzewa owocowe</option>
-                <option value="Iglaki" data-target="55">Iglaki</option>
-                <option value="Sukulenty" data-target="35">Sukulenty</option>
-                <option value="Zioła" data-target="60">Zioła</option>
+                <option value="Trawa" data-target="50">Trawa</option>
+                <option value="Tulipany" data-target="35">Tulipany</option>
+                <option value="Forsycja" data-target="45">Forsycja</option>
+                <option value="Oleander" data-target="30" selected>Oleander</option>
+                <option value="Rododendron" data-target="65">Rododendron</option>
+                <option value="Róże" data-target="55">Róże</option>
+                <option value="Hortenscja" data-target="70">Hortenscja</option>
+                <option value="Ogórki" data-target="80">Ogórki</option>
+                <option value="Pomidory" data-target="75">Pomidory</option>
               </select>
-              <input type="number" id="edit-t3" value="80" min="0" max="100">
+              <input type="number" id="edit-t3" value="30" min="0" max="100" readonly>
             </div>
           </div>
           <div class="zone-col-manual">
-            <label style="color: #b78103;">Ręczne podlewanie:</label>
+            <label style="color: #b78103;">Czas podlewania (wspólny):</label>
             <div class="inline-inputs">
-              <select id="dur3">
-                <option value="30">30s</option>
-                <option value="60">1min</option>
-                <option value="300" selected>5min</option>
-                <option value="600">10min</option>
-                <option value="900">15min</option>
+              <select id="dur3" class="dur-select">
+                <option value="15">15 s (test)</option>
+                <option value="30">30 s (test)</option>
+                <option value="60">1 min</option>
+                <option value="120">2 min</option>
+                <option value="180">3 min</option>
+                <option value="300" selected>5 min (domyślnie)</option>
+                <option value="420">7 min</option>
+                <option value="600">10 min</option>
+                <option value="720">12 min</option>
+                <option value="900">15 min</option>
+                <option value="1200">20 min</option>
+                <option value="1500">25 min</option>
+                <option value="1800">30 min</option>
               </select>
               <button type="button" class="btn-manual" data-zone="3">▶ Włącz</button>
             </div>
@@ -253,7 +284,7 @@
         </div>
       </div>
 
-      <!-- CZAS PODLEWANIA -->
+      <!-- OKNO PODLEWANIA -->
       <div class="form-group">
         <h3>Okienko podlewania automatycznego (Od - Do)</h3>
         <div style="display: flex; gap: 10px;">
@@ -264,7 +295,6 @@
 
       <button type="button" class="btn" id="btn-save-settings">Zapisz ustawienia</button>
     </div>
-
 
   </div>
 
@@ -289,17 +319,63 @@
     const db = getDatabase(app);
 
     let chart1, chart2, chart3;
+    let unsubStan = null;
+    let unsubUstawienia = null;
+    let ostatniWTimeZStan = null;
 
-    // Automatyczne ustawianie domyślnego progu wilgotności po zmianie profilu rośliny
+    function formatujCzas(sekundy) {
+      const s = parseInt(sekundy);
+      if (isNaN(s) || s <= 0) return '--';
+      if (s < 60) return `${s} s`;
+      const mins = Math.floor(s / 60);
+      const rest = s % 60;
+      return rest > 0 ? `${mins} min ${rest} s` : `${mins} min`;
+    }
+
+    function aktualizujBlokadeCelu(zone) {
+      const selectEl = document.getElementById('edit-p' + zone);
+      const inputEl = document.getElementById('edit-t' + zone);
+      if (!selectEl || !inputEl) return;
+      inputEl.readOnly = (selectEl.value !== 'Własny');
+    }
+
+    // Synchronizacja wszystkich 3 list czasu jako jednej wspólnej opcji
+    function ustawCzasSelectow(sekundy) {
+      const sec = parseInt(sekundy);
+      if (isNaN(sec) || sec <= 0) return;
+      const val = String(sec);
+
+      for (let i = 1; i <= 3; i++) {
+        const sel = document.getElementById('dur' + i);
+        if (!sel) continue;
+        const exists = Array.from(sel.options).some(opt => opt.value === val);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = `${sec} s (własny)`;
+          sel.appendChild(opt);
+        }
+        sel.value = val;
+      }
+    }
+
+    document.querySelectorAll('.dur-select').forEach((sel) => {
+      sel.addEventListener('change', () => {
+        ustawCzasSelectow(sel.value);
+      });
+    });
+
+    // Automatyczne ustawianie progu wilgotności i blokady po zmianie profilu rośliny
     ['edit-p1', 'edit-p2', 'edit-p3'].forEach((selectId) => {
       const selectEl = document.getElementById(selectId);
       selectEl.addEventListener('change', () => {
         const zone = selectEl.getAttribute('data-zone');
         const selectedOption = selectEl.options[selectEl.selectedIndex];
-        const target = selectedOption.getAttribute('data-target');
-        if (target) {
+        const target = selectedOption ? selectedOption.getAttribute('data-target') : null;
+        if (selectEl.value !== 'Własny' && target !== null) {
           document.getElementById('edit-t' + zone).value = target;
         }
+        aktualizujBlokadeCelu(zone);
       });
     });
 
@@ -313,6 +389,12 @@
         sel.appendChild(opt);
       }
       sel.value = val;
+    }
+
+    function wyczyscNasluchy() {
+      if (unsubStan) { unsubStan(); unsubStan = null; }
+      if (unsubUstawienia) { unsubUstawienia(); unsubUstawienia = null; }
+      ostatniWTimeZStan = null;
     }
 
     function initCharts() {
@@ -343,6 +425,7 @@
 
     // Reakcja na stan zalogowania
     onAuthStateChanged(auth, (user) => {
+      wyczyscNasluchy();
       if (user) {
         document.getElementById('login-section').classList.add('hidden');
         document.getElementById('dashboard-section').classList.remove('hidden');
@@ -358,7 +441,7 @@
 
     // Nasłuchiwanie danych na żywo z Firebase
     function nasluchujDanych() {
-      onValue(ref(db, '/stan'), (snapshot) => {
+      unsubStan = onValue(ref(db, '/stan'), (snapshot) => {
         const data = snapshot.val();
         if (!data) return;
 
@@ -377,9 +460,12 @@
 
         // Beczka
         const bVal = parseInt(data.barrel);
-        document.getElementById('barrel').innerText = isNaN(bVal) ? '--' : bVal;
+        document.getElementById('barrel').innerText = (isNaN(bVal) || bVal < 0) ? '--' : bVal;
         const statusElem = document.getElementById('barrel-status');
-        if (bVal < 10) {
+        if (isNaN(bVal) || bVal < 0) {
+          statusElem.innerText = '⚠️ Błąd czujnika';
+          statusElem.style.color = '#dc2626';
+        } else if (bVal < 10) {
           statusElem.innerText = '⚠️ Niski poziom (<10%)';
           statusElem.style.color = '#dc2626';
         } else if (bVal >= 95) {
@@ -388,6 +474,20 @@
         } else {
           statusElem.innerText = 'Stan prawidłowy';
           statusElem.style.color = '#16a34a';
+        }
+
+        // Czas podlewania z ESP32 (aktualizuje listę tylko przy faktycznej zmianie i gdy użytkownik jej nie otwiera)
+        if (data.wTime !== undefined && data.wTime !== null) {
+          const zSec = parseInt(data.wTime);
+          if (!isNaN(zSec) && zSec > 0) {
+            document.getElementById('summary-wtime').innerText = formatujCzas(zSec);
+            const activeId = document.activeElement ? document.activeElement.id : '';
+            const trwaWybor = (activeId === 'dur1' || activeId === 'dur2' || activeId === 'dur3');
+            if (zSec !== ostatniWTimeZStan && !trwaWybor) {
+              ostatniWTimeZStan = zSec;
+              ustawCzasSelectow(zSec);
+            }
+          }
         }
 
         // Pompa -> statusBox
@@ -413,26 +513,39 @@
       });
 
       // Pobranie zapisanych ustawień
-      onValue(ref(db, '/ustawienia'), (snapshot) => {
+      unsubUstawienia = onValue(ref(db, '/ustawienia'), (snapshot) => {
         const u = snapshot.val();
         if (!u) return;
-        if (u.p1) {
-          document.getElementById('p1_name').innerText = u.p1;
-          ustawWartoscSelecta('edit-p1', u.p1);
+
+        for (let i = 1; i <= 3; i++) {
+          const p = u['p' + i];
+          const t = u['t' + i];
+          if (p) {
+            document.getElementById('p' + i + '_name').innerText = p;
+            ustawWartoscSelecta('edit-p' + i, p);
+          }
+          if (t !== undefined && t !== null && t !== '') {
+            document.getElementById('t' + i).innerText = t;
+            document.getElementById('edit-t' + i).value = t;
+          }
+          aktualizujBlokadeCelu(i);
         }
-        if (u.t1) { document.getElementById('t1').innerText = u.t1; document.getElementById('edit-t1').value = u.t1; }
-        if (u.p2) {
-          document.getElementById('p2_name').innerText = u.p2;
-          ustawWartoscSelecta('edit-p2', u.p2);
-        }
-        if (u.t2) { document.getElementById('t2').innerText = u.t2; document.getElementById('edit-t2').value = u.t2; }
-        if (u.p3) {
-          document.getElementById('p3_name').innerText = u.p3;
-          ustawWartoscSelecta('edit-p3', u.p3);
-        }
-        if (u.t3) { document.getElementById('t3').innerText = u.t3; document.getElementById('edit-t3').value = u.t3; }
+
         if (u.wStart) document.getElementById('edit-wstart').value = u.wStart;
         if (u.wEnd)   document.getElementById('edit-wend').value   = u.wEnd;
+        const startText = document.getElementById('edit-wstart').value || '--:--';
+        const endText   = document.getElementById('edit-wend').value || '--:--';
+        document.getElementById('summary-window').innerText = `${startText} - ${endText}`;
+
+        if (u.wTime !== undefined && u.wTime !== null) {
+          const wSec = parseInt(u.wTime);
+          if (!isNaN(wSec) && wSec > 0) {
+            ustawCzasSelectow(wSec);
+            if (ostatniWTimeZStan === null) {
+              document.getElementById('summary-wtime').innerText = formatujCzas(wSec);
+            }
+          }
+        }
       });
     }
 
@@ -447,7 +560,7 @@
           time: time,
           trigger: Date.now()
         });
-        alert(`Wysłano polecenie uruchomienia Strefy ${zone} na ${time}s!`);
+        alert(`Wysłano polecenie uruchomienia Strefy ${zone} na ${formatujCzas(time)}!`);
       });
     });
 
@@ -460,8 +573,9 @@
       alert("Wysłano polecenie AWARYJNEGO ZATRZYMANIA!");
     });
 
-    // Zapis ustawień
+    // Zapis ustawień (wspólny czas wysyłany jako wTime z dur1)
     document.getElementById('btn-save-settings').addEventListener('click', () => {
+      const wTime = parseInt(document.getElementById('dur1').value);
       set(ref(db, '/ustawienia'), {
         p1: document.getElementById('edit-p1').value,
         t1: document.getElementById('edit-t1').value,
@@ -471,6 +585,7 @@
         t3: document.getElementById('edit-t3').value,
         wStart: document.getElementById('edit-wstart').value,
         wEnd: document.getElementById('edit-wend').value,
+        wTime: wTime,
         updated: Date.now()
       });
       alert("Ustawienia zapisane w chmurze! ESP32 pobierze je w ciągu 10 sekund.");
